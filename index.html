@@ -1,298 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THRONES — Supplier Package | GT Hub</title>
+<title>THRONES — بكج الموردين</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0c;
-    --bg-alt:#101014;
-    --panel:#15151b;
-    --line:#24242e;
-    --gold:#c9a227;
-    --gold-soft:#e3c14d;
-    --text:#e8e6e1;
-    --muted:#8b8a93;
+    --bg: #0a0a0c;
+    --panel: #121216;
+    --line: #2a2a32;
+    --gold: #d4af37;
+    --text: #ffffff;
+    --muted: #a1a1aa;
   }
+  
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  
   body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
   }
-  h1,h2,h3,.brand{font-family:'Cinzel',serif;letter-spacing:.04em;}
 
   /* NAV */
   nav{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 6vw;
-    background:rgba(10,10,12,.72);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 5vw;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
   }
-  .brand{
-    font-size:1.35rem;font-weight:900;color:var(--gold);
-    text-transform:uppercase;
-  }
-  .brand span{color:var(--text);font-weight:500;font-size:.8rem;letter-spacing:.22em;margin-left:10px;opacity:.6;}
-  nav ul{display:flex;gap:30px;list-style:none;}
-  nav a{
-    color:var(--muted);text-decoration:none;font-size:.82rem;
-    letter-spacing:.12em;text-transform:uppercase;transition:color .25s;
-  }
-  nav a:hover{color:var(--gold-soft);}
-  .nav-discord{
-    border:1px solid var(--gold);color:var(--gold)!important;
-    padding:8px 16px;border-radius:4px;transition:all .25s;
-  }
-  .nav-discord:hover{background:var(--gold);color:var(--bg)!important;}
-
-  /* HERO */
-  header{
-    min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;
-    padding:120px 6vw 80px;position:relative;
-    background:
-      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,162,39,.10), transparent 70%),
-      var(--bg);
-  }
-  header::after{
-    content:"";position:absolute;bottom:0;left:10%;right:10%;height:1px;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
-  }
-  .eyebrow{
-    font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;
-    color:var(--gold);margin-bottom:26px;
-  }
-  header h1{
-    font-size:clamp(3rem,11vw,7.5rem);font-weight:900;line-height:.95;
-    text-transform:uppercase;
-    background:linear-gradient(180deg,#f4e8bd 0%,var(--gold) 55%,#7a6216 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    margin-bottom:20px;
-  }
-  header p.sub{
-    max-width:560px;color:var(--muted);font-size:1.02rem;font-weight:300;
-    margin-bottom:38px;
-  }
-  .cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
-  .btn{
-    display:inline-block;padding:14px 30px;border-radius:4px;font-size:.8rem;
-    letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
-    font-weight:600;transition:all .25s;cursor:pointer;border:1px solid transparent;
-  }
-  .btn-primary{background:var(--gold);color:var(--bg);}
-  .btn-primary:hover{background:var(--gold-soft);transform:translateY(-2px);}
-  .btn-ghost{border-color:var(--line);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);}
-
-  /* SECTIONS */
-  section{padding:110px 6vw;max-width:1180px;margin:0 auto;}
-  .sec-head{margin-bottom:60px;}
-  .sec-head .eyebrow{margin-bottom:14px;}
-  .sec-head h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;text-transform:uppercase;}
-  .sec-head p{color:var(--muted);max-width:600px;margin-top:12px;font-weight:300;}
-
-  /* PACKAGE GRID */
-  .grid{
-    display:grid;gap:20px;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  }
-  .card{
-    background:linear-gradient(160deg,var(--panel),var(--bg-alt));
-    border:1px solid var(--line);border-radius:10px;padding:34px 28px;
-    transition:transform .3s,border-color .3s;position:relative;overflow:hidden;
-  }
-  .card::before{
-    content:"";position:absolute;top:0;left:0;width:100%;height:2px;
-    background:linear-gradient(90deg,var(--gold),transparent);
-    transform:scaleX(0);transform-origin:left;transition:transform .35s;
-  }
-  .card:hover{transform:translateY(-5px);border-color:#33333f;}
-  .card:hover::before{transform:scaleX(1);}
-  .card .num{
-    font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.3em;
-    color:var(--gold);margin-bottom:16px;display:block;
-  }
-  .card h3{font-size:1.15rem;font-weight:600;margin-bottom:12px;text-transform:none;letter-spacing:.02em;}
-  .card p{color:var(--muted);font-size:.9rem;font-weight:300;}
-  .card ul{list-style:none;margin-top:16px;}
-  .card ul li{
-    color:var(--muted);font-size:.86rem;padding:6px 0 6px 20px;
-    position:relative;border-bottom:1px solid rgba(36,36,46,.6);
-  }
-  .card ul li:last-child{border-bottom:none;}
-  .card ul li::before{
-    content:"◆";position:absolute;left:0;top:6px;color:var(--gold);font-size:.55rem;
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
   }
 
-  /* DISCORD BAND */
-  .discord-band{
-    background:linear-gradient(140deg,#12121a,#0a0a0c);
-    border:1px solid var(--line);border-radius:12px;
-    padding:64px 40px;text-align:center;position:relative;overflow:hidden;
-  }
-  .discord-band::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 0%,rgba(201,162,39,.12),transparent 65%);
-    pointer-events:none;
-  }
-  .discord-band h2{font-size:clamp(1.7rem,4vw,2.6rem);text-transform:uppercase;margin-bottom:14px;position:relative;}
-  .discord-band p{color:var(--muted);max-width:480px;margin:0 auto 30px;font-weight:300;position:relative;}
-  .tag{
-    display:inline-flex;align-items:center;gap:12px;
-    background:var(--bg);border:1px solid var(--gold);border-radius:6px;
-    padding:14px 26px;font-family:'Cinzel',serif;font-size:1.4rem;
-    color:var(--gold-soft);letter-spacing:.15em;margin-bottom:30px;position:relative;
-  }
-  .tag .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);}
-  .copy-btn{
-    background:transparent;border:1px solid var(--line);color:var(--muted);
-    padding:8px 16px;border-radius:4px;font-size:.75rem;letter-spacing:.1em;
-    text-transform:uppercase;cursor:pointer;transition:all .25s;margin-left:8px;
-  }
-  .copy-btn:hover{border-color:var(--gold);color:var(--gold-soft);}
+  .nav-icons { display: flex; gap: 20px; color: var(--muted); font-size: 1.2rem; }
 
-  /* STATS */
-  .stats{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;
-    overflow:hidden;
+  /* HERO / HEADER */
+  .page-title {
+    text-align: center;
+    padding: 50px 20px 30px;
   }
-  .stat{background:var(--bg-alt);padding:36px 20px;text-align:center;}
-  .stat .val{font-family:'Cinzel',serif;font-size:2.2rem;color:var(--gold);font-weight:700;}
-  .stat .lbl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
-
-  /* FOOTER */
-  footer{
-    border-top:1px solid var(--line);padding:44px 6vw;text-align:center;
-    color:var(--muted);font-size:.8rem;letter-spacing:.05em;
+  
+  .page-title h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
   }
-  footer .brand{font-size:1.1rem;margin-bottom:10px;display:block;}
 
-  @media(max-width:720px){
-    nav ul{display:none;}
-    section{padding:80px 6vw;}
+  /* PRODUCT GRID */
+  .container {
+    flex: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .product-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 380px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+  }
+
+  /* BLACK IMAGE AREA */
+  .img-container {
+    background-color: #000000;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    min-height: 200px;
+    position: relative;
+  }
+
+  /* Optional: a subtle gold cross/logo in the black box */
+  .img-container::after {
+    content: "♛";
+    color: var(--line);
+    font-size: 3rem;
+    opacity: 0.3;
+  }
+
+  .card-body {
+    padding: 24px;
+    text-align: center;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text);
+  }
+
+  .card-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 14px;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .add-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  .add-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="brand">Thrones <span>GT HUB</span></div>
-  <ul>
-    <li><a href="#package">Package</a></li>
-    <li><a href="#stats">Numbers</a></li>
-    <li><a href="#discord">Discord</a></li>
-    <li><a href="#discord" class="nav-discord">t-a</a></li>
-  </ul>
-</nav>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">THRONES</div>
+    <div class="nav-icons">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+  </nav>
 
-<!-- HERO -->
-<header>
-  <div class="eyebrow">GT Hub — Supplier Package</div>
-  <h1>Thrones</h1>
-  <p class="sub">The supplier package built for operators. Sourced stock, verified partners, and a network that moves — under one crown.</p>
-  <div class="cta-row">
-    <a href="#package" class="btn btn-primary">View Package</a>
-    <a href="#discord" class="btn btn-ghost">Join Discord — t-a</a>
+  <!-- TITLE -->
+  <div class="page-title">
+    <h1>أحدث المنتجات</h1>
   </div>
-</header>
 
-<!-- PACKAGE -->
-<section id="package">
-  <div class="sec-head">
-    <div class="eyebrow">What's Inside</div>
-    <h2>The Supplier Package</h2>
-    <p>Everything a supplier needs to plug into GT Hub — structured, verified, and ready to move.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <span class="num">01</span>
-      <h3>Verified Supplier Network</h3>
-      <p>Access to a vetted roster of suppliers and partners across the hub.</p>
-      <ul>
-        <li>Pre-screened partners</li>
-        <li>Direct contact channels</li>
-        <li>Reputation tracking</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="num">02</span>
-      <h3>Stock &amp; Sourcing</h3>
-      <p>Live inventory pipelines and sourcing routes built for volume.</p>
-      <ul>
-        <li>Live stock feeds</li>
-        <li>Restock alerts</li>
-        <li>Bulk routing</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="num">03</span>
-      <h3>Deal Flow</h3>
-      <p>Curated deal flow and priority drops delivered to package holders first.</p>
-      <ul>
-        <li>Priority drops</li>
-        <li>Early access windows</li>
-        <li>Exclusive offers</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="num">04</span>
-      <h3>Support &amp; Ops</h3>
-      <p>Dedicated ops support and a channel that actually responds.</p>
-      <ul>
-        <li>Dedicated ops channel</li>
-        <li>Fast response times</li>
-        <li>Issue escalation</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  <!-- PRODUCTS -->
+  <div class="container">
+    <div class="product-card">
+      
+      <!-- Black Image Area -->
+      <div class="img-container"></div>
 
-<!-- STATS -->
-<section id="stats">
-  <div class="sec-head">
-    <div class="eyebrow">By The Numbers</div>
-    <h2>The Crown Holds</h2>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="val">500+</div><div class="lbl">Suppliers</div></div>
-    <div class="stat"><div class="val">24/7</div><div class="lbl">Ops Support</div></div>
-    <div class="stat"><div class="val">99%</div><div class="lbl">Fulfillment</div></div>
-    <div class="stat"><div class="val">GT</div><div class="lbl">Hub Backed</div></div>
-  </div>
-</section>
+      <div class="card-body">
+        <div class="card-title">بكج الموردين - ثرونز</div>
+        <div class="card-price">10.00 ﷼</div>
+        
+        <button class="add-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          أضف للسلة
+        </button>
+      </div>
 
-<!-- DISCORD -->
-<section id="discord">
-  <div class="discord-band">
-    <div class="eyebrow">The Court</div>
-    <h2>Join The Discord</h2>
-    <p>Package holders get priority access. Tap the tag to copy, then find us in the server.</p>
-    <div class="tag"><span class="dot"></span>t-a
-      <button class="copy-btn" onclick="navigator.clipboard.writeText('t-a');this.textContent='copied';">copy</button>
-    </div>
-    <div class="cta-row">
-      <a href="#" class="btn btn-primary">Open Discord</a>
     </div>
   </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <span class="brand">Thrones</span>
-  GT Hub Supplier Package — Discord: <strong style="color:var(--gold-soft)">t-a</strong>
-</footer>
 
 </body>
 </html>
